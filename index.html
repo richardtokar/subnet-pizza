@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subnet Pizza</title>
+<meta name="description" content="Learn subnetting with the circle method on 192.168.1.0/24, then earn a completion code in a 4-round challenge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23d9a35b'/%3E%3Ccircle cx='50' cy='50' r='38' fill='%23f2c75c'/%3E%3Cpath d='M50 50 L50 12 A38 38 0 0 1 76.9 23.1 Z' fill='%23e4572e'/%3E%3Cg stroke='%238a3b1c' stroke-width='3'%3E%3Cline x1='50' y1='50' x2='50' y2='12'/%3E%3Cline x1='50' y1='50' x2='88' y2='50'/%3E%3Cline x1='50' y1='50' x2='50' y2='88'/%3E%3Cline x1='50' y1='50' x2='12' y2='50'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fbf5ec;
+    --panel: #ffffff;
+    --ink: #2a1d14;
+    --muted: #76604f;
+    --line: #ecdfcc;
+    --crust: #d9a35b;
+    --crust-dark: #a9712f;
+    --slice-a: #f7da80;
+    --slice-b: #f0c65a;
+    --cheese-ink: #5a3b12;
+    --cut: #8a3b1c;
+    --hover: #ffb38f;
+    --hl: #e4572e;
+    --good: #2f8f5f;
+    --bad: #c8372d;
+    --pin: #1f2a44;
+    --pin-ink: #ffffff;
+    --accent: #e4572e;
+    --accent-ink: #ffffff;
+    --basil: #3b7d4f;
+    --shadow: 0 1px 2px rgba(60, 35, 10, .06), 0 8px 24px rgba(60, 35, 10, .07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16110d;
+      --panel: #211913;
+      --ink: #f6ecdf;
+      --muted: #bba792;
+      --line: #3a2c20;
+      --crust: #9c6a33;
+      --crust-dark: #6e4720;
+      --slice-a: #d8b257;
+      --slice-b: #c79d43;
+      --cheese-ink: #2e1c06;
+      --cut: #3a1606;
+      --hover: #ff9a70;
+      --hl: #ff6a3d;
+      --good: #3fb67b;
+      --bad: #ff5a4e;
+      --pin: #f6ecdf;
+      --pin-ink: #16110d;
+      --accent: #ff6a3d;
+      --accent-ink: #16110d;
+      --basil: #6cc08a;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16110d; --panel: #211913; --ink: #f6ecdf; --muted: #bba792; --line: #3a2c20;
+    --crust: #9c6a33; --crust-dark: #6e4720; --slice-a: #d8b257; --slice-b: #c79d43; --cheese-ink: #2e1c06;
+    --cut: #3a1606; --hover: #ff9a70; --hl: #ff6a3d; --good: #3fb67b; --bad: #ff5a4e;
+    --pin: #f6ecdf; --pin-ink: #16110d; --accent: #ff6a3d; --accent-ink: #16110d; --basil: #6cc08a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 17px/1.5 "Atkinson Hyperlegible", Verdana, sans-serif;
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  b, strong { font-weight: 700; }
+  .mono, code { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+
+  .top {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 16px 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    align-items: end;
+    justify-content: space-between;
+  }
+  .brand h1 {
+    margin: 0;
+    font: 800 clamp(34px, 6vw, 52px)/1 "Bricolage Grotesque", Verdana, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .brand h1 span { color: var(--accent); }
+  .brand p { margin: 8px 0 0; color: var(--muted); max-width: 46ch; }
+
+  .tabs {
+    display: inline-flex;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+    box-shadow: var(--shadow);
+  }
+  .tabs button {
+    border: 0;
+    background: transparent;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+  .tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 900px) {
+    .wrap { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; }
+    .stage { position: sticky; top: 16px; }
+  }
+  @media (max-width: 899px) {
+    .wrap.playing .stage { order: 2; }
+  }
+  .wrap.teacher { grid-template-columns: 1fr; max-width: 780px; }
+  .wrap.teacher .stage { display: none; }
+
+  .stage { text-align: center; }
+  .pizza { width: 100%; max-width: 560px; margin: 0 auto; }
+  .pizza svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .stage-note { color: var(--muted); font-size: 15px; margin: 6px auto 0; max-width: 46ch; }
+
+  .panel { display: grid; gap: 16px; min-width: 0; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card > p { margin: 0 0 12px; }
+  .eyebrow {
+    margin: 0 0 12px;
+    font: 800 13px/1.2 "Bricolage Grotesque", Verdana, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--accent);
+  }
+  .title { margin: 0 0 10px; font: 800 26px/1.2 "Bricolage Grotesque", Verdana, sans-serif; }
+  .meta { color: var(--muted); font-size: 15px; }
+
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button {
+    border: 1px solid var(--line);
+    background: transparent;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font: 700 15px "JetBrains Mono", Consolas, monospace;
+    cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .seg button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .bits { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 16px; }
+  .bit {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 6px 0 8px;
+    cursor: pointer;
+    display: grid;
+    gap: 2px;
+    justify-items: center;
+    min-width: 0;
+  }
+  .bit small { font: 500 11px "JetBrains Mono", Consolas, monospace; color: var(--muted); }
+  .bit b { font: 700 20px "JetBrains Mono", Consolas, monospace; }
+  .bit.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .bit.on small { color: inherit; opacity: .85; }
+  .bit:disabled { opacity: .35; cursor: not-allowed; }
+  .bit:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .bits-sum { margin: 12px 0 0; font-size: 16px; }
+
+  .facts { margin: 0; display: grid; gap: 8px; }
+  .facts div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 8px; flex-wrap: wrap; }
+  .facts div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-family: "JetBrains Mono", Consolas, monospace; text-align: right; }
+
+  .ip-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .ip-row label { font-weight: 700; }
+  .ipf {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    padding: 0 0 0 10px;
+    font-family: "JetBrains Mono", Consolas, monospace;
+  }
+  .ipf span { color: var(--muted); }
+  .ipf input {
+    width: 4.6ch;
+    border: 0;
+    background: transparent;
+    padding: 8px 8px 8px 0;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-weight: 700;
+    outline: none;
+  }
+  .ipf input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+  .ipf:focus-within { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .ipf.good { border-color: var(--good); }
+  .ipf.good input { color: var(--good); }
+  .ipf.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--bg)); }
+  .ipf.bad input { color: var(--bad); }
+  .btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .lands { margin: 16px 0 10px; }
+  .how { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .addr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .addr {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: var(--bg);
+    min-width: 0;
+  }
+  .addr .k { font-size: 13px; color: var(--muted); }
+  .addr .v { font: 700 17px "JetBrains Mono", Consolas, monospace; overflow-wrap: anywhere; }
+  .addr .n { font-size: 13px; color: var(--muted); }
+  .addr.use { border-color: var(--basil); }
+  .addr.use .k { color: var(--basil); font-weight: 700; }
+  .lab-tip {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--basil) 12%, transparent);
+    border-left: 4px solid var(--basil);
+    font-size: 15px;
+  }
+
+  /* Challenge */
+  .start-form label { display: block; font-weight: 700; margin: 4px 0 6px; }
+  .start-form label small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .start-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .text-in, textarea {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .text-in { flex: 1 1 200px; min-width: 0; }
+  .text-in:focus, textarea:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .err { color: var(--bad); font-weight: 700; margin: 8px 0 0; }
+  .prev { color: var(--muted); font-size: 15px; margin: 14px 0 0; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
+  .steps span {
+    text-align: center;
+    padding: 6px 0;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    font: 700 15px "JetBrains Mono", Consolas, monospace;
+    color: var(--muted);
+  }
+  .steps span.now { border: 2px solid var(--accent); color: var(--accent); }
+  .steps span.done { background: var(--good); border-color: var(--good); color: #fff; }
+  .q-type { margin: 0; color: var(--accent); font: 800 13px "Bricolage Grotesque", Verdana, sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+  .prompt { margin: 6px 0 16px; font: 700 clamp(21px, 3vw, 26px)/1.25 "Bricolage Grotesque", Verdana, sans-serif; }
+  .prompt .mono { white-space: nowrap; }
+  .dform { display: grid; gap: 10px; }
+  .dform label { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; }
+  .dform .lbl { font-weight: 700; }
+  .dform .lbl small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .dform .right { display: inline-flex; align-items: center; gap: 8px; }
+  .fix { font: 700 16px "JetBrains Mono", Consolas, monospace; width: 1.4ch; text-align: center; }
+  .fix.good { color: var(--good); }
+  .fix.bad { color: var(--bad); }
+  .feedback { margin-top: 14px; }
+  .feedback:empty { display: none; }
+  .feedback p { margin: 0 0 6px; }
+  .verdict { font: 800 20px "Bricolage Grotesque", Verdana, sans-serif; }
+  .verdict.good { color: var(--good); }
+  .verdict.bad { color: var(--bad); }
+  .hintbox { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 10%, transparent); font-size: 15px; }
+  .hintbox p { margin: 0 0 6px; }
+  .hintbox p:last-child { margin: 0; }
+  .play-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .play-actions:has(> [hidden]:only-child) { display: none; }
+  .code-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+  .code {
+    font: 700 clamp(28px, 6vw, 40px)/1.1 "JetBrains Mono", Consolas, monospace;
+    letter-spacing: .04em;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 2px dashed var(--accent);
+    user-select: all;
+  }
+
+  /* Teacher */
+  textarea { width: 100%; font-family: "JetBrains Mono", Consolas, monospace; font-size: 15px; resize: vertical; margin: 4px 0 10px; }
+  .t-sum { margin: 16px 0 6px; font-weight: 700; }
+  .t-wrap { overflow-x: auto; }
+  .t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .t-table th, .t-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .t-table th { color: var(--muted); font-weight: 700; }
+  .t-table td.mono { white-space: nowrap; }
+  .t-table .ok { color: var(--good); font-weight: 700; }
+  .t-table .no { color: var(--bad); font-weight: 700; }
+
+  /* Pizza SVG */
+  .crust { fill: var(--crust); }
+  .tick { stroke: var(--crust-dark); stroke-width: 1.5; stroke-linecap: round; }
+  .tick.big { stroke-width: 3; }
+  .slice { transition: fill .2s; }
+  .alt0 { fill: var(--slice-a); }
+  .alt1 { fill: var(--slice-b); }
+  .slice.hl { fill: var(--hl); }
+  .slice.good { fill: var(--good); }
+  .slice.bad { fill: var(--bad); }
+  .clickable .slice { cursor: pointer; }
+  .clickable .slice:hover:not(.hl):not(.good):not(.bad),
+  .clickable .slice:focus-visible:not(.hl):not(.good):not(.bad) { fill: var(--hover); }
+  .clickable .slice:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; }
+  .cuts line { stroke: var(--cut); stroke-width: 2.5; stroke-linecap: round; }
+  .cuts.animate line { stroke-dasharray: 172; stroke-dashoffset: 172; animation: cut .45s ease-out forwards; }
+  @keyframes cut { to { stroke-dashoffset: 0; } }
+  .labels text { font: 700 13px "JetBrains Mono", Consolas, monospace; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+  .labels text.on-hl { fill: var(--hl); }
+  .labels text.on-good { fill: var(--good); }
+  .labels text.on-bad { fill: var(--bad); }
+  .labels text.inner { fill: var(--cheese-ink); font-size: 12px; pointer-events: none; }
+  .labels text.inner.on-hl, .labels text.inner.on-good, .labels text.inner.on-bad { fill: #fff; }
+  .pin { pointer-events: none; }
+  .pin circle { fill: var(--pin); stroke: #fff; stroke-width: 2.5; }
+  .pin text { fill: var(--pin-ink); font: 700 10px "JetBrains Mono", Consolas, monospace; text-anchor: middle; dominant-baseline: central; }
+  .hub { pointer-events: none; }
+  .hub circle { fill: var(--panel); stroke: var(--crust-dark); stroke-width: 3; }
+  .hub .big { font: 800 24px "Bricolage Grotesque", Verdana, sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+  .hub .small { font: 700 11px "Atkinson Hyperlegible", Verdana, sans-serif; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cuts.animate line { animation: none; stroke-dashoffset: 0; }
+    .slice { transition: none; }
+  }
+
+  footer { max-width: 1180px; margin: 8px auto 32px; padding: 0 16px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .card { padding: 16px; }
+    .bit b { font-size: 17px; }
+    .dform .ipf { font-size: 15px; }
+    .addr-grid { grid-template-columns: 1fr; }
+    .addr .v { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Subnet <span>Pizza</span></h1>
+    <p>The circle method: 256 addresses go around one pie. Every bit you borrow cuts every slice in half.</p>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Mode">
+    <button role="tab" id="tab-learn" aria-selected="true" aria-controls="learn">Learn</button>
+    <button role="tab" id="tab-challenge" aria-selected="false" aria-controls="challenge">Challenge</button>
+  </nav>
+</header>
+
+<main class="wrap" id="wrap">
+  <section class="stage" aria-label="Pizza">
+    <div id="pizza" class="pizza"></div>
+    <p class="stage-note" id="stage-note"></p>
+  </section>
+
+  <section class="panel" id="learn" role="tabpanel" aria-labelledby="tab-learn">
+    <div class="card">
+      <h2 class="eyebrow">1 · Pick the prefix</h2>
+      <div class="seg" id="cidr-seg" role="group" aria-label="CIDR prefix"></div>
+      <div class="bits" id="bits" aria-label="Last number of the subnet mask in binary"></div>
+      <p class="bits-sum" id="bits-sum"></p>
+    </div>
+    <div class="card">
+      <h2 class="eyebrow">2 · Cut the pizza</h2>
+      <dl class="facts" id="facts"></dl>
+    </div>
+    <div class="card">
+      <h2 class="eyebrow">3 · Drop in an IP</h2>
+      <div class="ip-row">
+        <label for="oct">IP address</label>
+        <span class="ipf"><span>192.168.1.</span><input id="oct" type="text" inputmode="numeric" maxlength="3" value="77" autocomplete="off" aria-label="Last number of the IP address"></span>
+        <button class="btn" id="rand" type="button">Random</button>
+      </div>
+      <div id="result"></div>
+      <p class="lab-tip" id="lab-tip"></p>
+    </div>
+  </section>
+
+  <section class="panel" id="challenge" role="tabpanel" aria-labelledby="tab-challenge" hidden>
+    <div class="card" id="c-start">
+      <h2 class="title">4 rounds, one pizza</h2>
+      <p>Each round gives you a random address on <span class="mono">192.168.1.0</span>. Name its slice at <b>/24</b>, then <b>/25</b>, <b>/26</b> and <b>/27</b>.</p>
+      <p>A wrong box stays red until you fix it. Finish all four rounds to get your completion code.</p>
+      <form id="start-form" class="start-form" novalidate>
+        <label for="c-name">Your name <small>first name and last initial</small></label>
+        <div class="start-row">
+          <input class="text-in" id="c-name" type="text" autocomplete="off" maxlength="40" placeholder="Maria G">
+          <button class="btn primary" type="submit">Start</button>
+        </div>
+        <p class="err" id="name-err" hidden>Type your first name and last initial to start.</p>
+      </form>
+      <p class="prev" id="prev" hidden></p>
+    </div>
+
+    <div class="card" id="c-round" hidden>
+      <div class="steps" id="steps" aria-hidden="true"></div>
+      <p class="q-type" id="c-label"></p>
+      <h2 class="prompt" id="c-prompt"></h2>
+      <form class="dform" id="c-form" novalidate></form>
+      <div class="feedback" id="c-feedback" aria-live="polite"></div>
+      <div class="hintbox" id="c-hint" hidden></div>
+      <div class="play-actions"><button class="btn primary" id="c-next" type="button" hidden>Next round</button></div>
+    </div>
+
+    <div class="card" id="c-done" hidden>
+      <p class="eyebrow">Challenge complete</p>
+      <h2 class="title" id="d-name"></h2>
+      <p>Your completion code:</p>
+      <div class="code-row">
+        <span class="code" id="d-code"></span>
+        <button class="btn" id="d-copy" type="button">Copy</button>
+      </div>
+      <p class="meta" id="d-meta"></p>
+      <p>Turn this code in the way your teacher asked. It is tied to your name, so a classmate's code will not work for you.</p>
+      <button class="btn" id="d-again" type="button">Play again</button>
+    </div>
+  </section>
+
+  <section class="panel" id="teacher" aria-label="Teacher code checker" hidden>
+    <div class="card">
+      <p class="eyebrow">Teacher</p>
+      <h2 class="title">Check completion codes</h2>
+      <p>Paste one student per line, with the name and then the code at the end. Commas or tabs both work, so you can paste straight from a spreadsheet export.</p>
+      <textarea id="t-in" rows="8" spellcheck="false" placeholder="Maria G, PZ-XXXXXX&#10;Devon R, PZ-XXXXXX"></textarea>
+      <button class="btn primary" id="t-go" type="button">Check codes</button>
+      <div id="t-out" aria-live="polite"></div>
+      <p class="meta" style="margin-top:16px">Each code comes from the student's name plus <span class="mono">CLASS_KEY</span> near the top of this page's script. Change <span class="mono">CLASS_KEY</span> each term so old codes stop matching. Students only reach this page through <span class="mono">#teacher</span>, but anyone who reads the page source could work out a code.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>How to read the pie: address 0 sits at 12 o'clock and the numbers climb clockwise to 255. The short ticks on the crust mark every 8 addresses; the long ticks mark every 32.</p>
+  <p>Every number on the pie is the last part of a 192.168.1.x address. Works offline once loaded. No accounts; your last finish is saved only in this browser.</p>
+</footer>
+
+<script>
+(() => {
+  // Change this each term. Codes are built from it, so old codes stop matching.
+  const CLASS_KEY = 'subnet-pizza-2026';
+
+  const PREFIX = '192.168.1.';
+  const ROUNDS = [24, 25, 26, 27];
+  const CX = 220, CY = 220, R = 168, CRUST = 186, LABEL_R = 206;
+  const VALS = [128, 64, 32, 16, 8, 4, 2, 1];
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+  // ---------- Subnet math ----------
+  const size = (c) => 2 ** (32 - c);
+  const maskOct = (c) => (256 - size(c)) % 256;
+  const sliceCount = (c) => 256 / size(c);
+  const bitsOf = (c) => c - 24;
+  function info(oct, c) {
+    const s = size(c), idx = Math.floor(oct / s), net = idx * s;
+    return { idx, net, first: net + 1, last: net + s - 2, bc: net + s - 1, s };
+  }
+
+  // ---------- Completion codes ----------
+  const ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  function normName(n) {
+    return String(n).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+  function cyrb53(str, seed = 0) {
+    let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+    h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+    h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  function makeCode(name) {
+    let n = cyrb53(CLASS_KEY + '|' + normName(name));
+    let s = '';
+    for (let i = 0; i < 6; i++) { s += ALPH[n % ALPH.length]; n = Math.floor(n / ALPH.length); }
+    return 'PZ-' + s;
+  }
+  const codeCore = (c) => String(c).toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^PZ(?=.{6}$)/, '');
+
+  const store = {
+    get() { try { const v = JSON.parse(localStorage.getItem('subnetPizzaFinish')); return v && v.code ? v : null; } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem('subnetPizzaFinish', JSON.stringify(v)); } catch (e) { /* storage blocked: ignore */ } }
+  };
+
+  // ---------- Pizza drawing ----------
+  const fx = (n) => n.toFixed(2);
+  function pt(a, r) {
+    const t = (a / 256) * Math.PI * 2;
+    return [CX + r * Math.sin(t), CY - r * Math.cos(t)];
+  }
+  function wedgePath(start, s) {
+    const [x1, y1] = pt(start, R), [x2, y2] = pt(start + s, R);
+    return `M${CX},${CY} L${fx(x1)},${fx(y1)} A${R},${R} 0 ${s > 128 ? 1 : 0} 1 ${fx(x2)},${fx(y2)} Z`;
+  }
+
+  function drawPizza(o) {
+    const c = o.cidr, s = size(c), n = sliceCount(c), marks = o.marks || {};
+    let g = `<svg viewBox="0 0 440 440" role="${o.clickable ? 'group' : 'img'}" aria-label="${esc(o.aria || 'Subnet pizza')}">`;
+    g += `<circle class="crust" cx="${CX}" cy="${CY}" r="${CRUST}"/>`;
+    for (let a = 0; a < 256; a += 8) {
+      const big = a % 32 === 0;
+      const [x1, y1] = pt(a, CRUST - 3), [x2, y2] = pt(a, CRUST - (big ? 14 : 8));
+      g += `<line class="tick${big ? ' big' : ''}" x1="${fx(x1)}" y1="${fx(y1)}" x2="${fx(x2)}" y2="${fx(y2)}"/>`;
+    }
+    g += `<g class="slices${o.clickable ? ' clickable' : ''}">`;
+    for (let i = 0; i < n; i++) {
+      const start = i * s;
+      const cls = `slice alt${i % 2}${marks[i] ? ' ' + marks[i] : ''}`;
+      const a11y = o.clickable
+        ? `tabindex="0" role="button" data-slice="${i}" aria-label="Slice ${i}, addresses ${start} to ${start + s - 1}"`
+        : '';
+      g += n === 1
+        ? `<circle class="${cls}" cx="${CX}" cy="${CY}" r="${R}" ${a11y}/>`
+        : `<path class="${cls}" d="${wedgePath(start, s)}" ${a11y}/>`;
+    }
+    g += `</g>`;
+    if (n > 1) {
+      g += `<g class="cuts${o.animate ? ' animate' : ''}">`;
+      for (let i = 0; i < n; i++) {
+        const [x, y] = pt(i * s, R);
+        g += `<line x1="${CX}" y1="${CY}" x2="${fx(x)}" y2="${fx(y)}" style="animation-delay:${Math.min(i * 16, 500)}ms"/>`;
+      }
+      g += `</g>`;
+    }
+    if (o.labels) {
+      const step = n <= 16 ? 1 : n / 8;
+      g += `<g class="labels">`;
+      for (let i = 0; i < n; i += step) {
+        const [x, y] = pt(i * s, LABEL_R);
+        g += `<text x="${fx(x)}" y="${fx(y)}" class="${marks[i] ? 'on-' + marks[i] : ''}">${i * s}</text>`;
+      }
+      if (n > 1 && n <= 8) {
+        for (let i = 0; i < n; i++) {
+          const [x, y] = pt(i * s + s / 2, R * 0.6);
+          g += `<text x="${fx(x)}" y="${fx(y)}" class="inner${marks[i] ? ' on-' + marks[i] : ''}">${i * s}–${i * s + s - 1}</text>`;
+        }
+      }
+      g += `</g>`;
+    }
+    if (o.pin != null) {
+      const [x, y] = pt(o.pin + 0.5, R - 18);
+      g += `<g class="pin"><circle cx="${fx(x)}" cy="${fx(y)}" r="14"/><text x="${fx(x)}" y="${fx(y)}">${o.pin}</text></g>`;
+    }
+    if (o.hub) {
+      g += `<g class="hub"><circle cx="${CX}" cy="${CY}" r="42"/>`;
+      g += `<text class="big" x="${CX}" y="${o.hub[1] ? CY - 7 : CY}">${esc(o.hub[0])}</text>`;
+      if (o.hub[1]) g += `<text class="small" x="${CX}" y="${CY + 17}">${esc(o.hub[1])}</text>`;
+      g += `</g>`;
+    }
+    g += `</svg>`;
+    $('#pizza').innerHTML = g;
+  }
+
+  // ---------- Learn mode ----------
+  const learn = { cidr: 27, oct: 77 };
+
+  $('#cidr-seg').innerHTML = [24, 25, 26, 27, 28, 29, 30]
+    .map((c) => `<button type="button" data-c="${c}" aria-pressed="false">/${c}</button>`).join('');
+
+  function startsText(c) {
+    const s = size(c), n = sliceCount(c);
+    if (n === 1) return '0';
+    if (n <= 8) return Array.from({ length: n }, (_, i) => i * s).join(', ');
+    return `0, ${s}, ${2 * s}, ${3 * s} … (count by ${s})`;
+  }
+
+  function addrCell(k, v, note, use) {
+    return `<div class="addr${use ? ' use' : ''}"><div class="k">${k}</div><div class="v">${PREFIX}${v}</div>${note ? `<div class="n">${note}</div>` : ''}</div>`;
+  }
+
+  function renderLearn(animate) {
+    const c = learn.cidr, s = size(c), n = sliceCount(c), m = maskOct(c), b = bitsOf(c);
+    const r = info(learn.oct, c);
+    drawPizza({
+      cidr: c, labels: true, clickable: true, animate,
+      marks: { [r.idx]: 'hl' }, pin: learn.oct,
+      hub: [`/${c}`, n === 1 ? 'whole pie' : `${n} slices`],
+      aria: `Pizza cut into ${n} slice${n > 1 ? 's' : ''} of ${s} addresses. ${PREFIX}${learn.oct} is in the ${r.net} to ${r.bc} slice.`
+    });
+
+    $$('#cidr-seg button').forEach((btn) => btn.setAttribute('aria-pressed', String(+btn.dataset.c === c)));
+
+    $('#bits').innerHTML = VALS.map((v, i) => {
+      const on = i < b, off = i >= 6;
+      return `<button type="button" class="bit${on ? ' on' : ''}" data-i="${i}" ${off ? 'disabled title="Past /30 there are no usable hosts"' : ''} aria-label="Bit worth ${v}, ${on ? 'on' : 'off'}"><small>${v}</small><b>${on ? 1 : 0}</b></button>`;
+    }).join('');
+
+    $('#bits-sum').innerHTML = b === 0
+      ? `Last mask number is <b>0</b>. No bits borrowed, so it stays <b>/24</b>: one whole pie.`
+      : `<span class="mono">${VALS.slice(0, b).join(' + ')} = <b>${m}</b></span> → ${b} bit${b > 1 ? 's' : ''} on → /24 + ${b} = <b>/${c}</b>`;
+
+    $('#facts').innerHTML = [
+      ['Subnet mask', `255.255.255.${m}`],
+      ['Slice size', `256 − ${m} = <b>${s}</b>`],
+      ['Number of slices', `256 ÷ ${s} = <b>${n}</b>`],
+      ['Usable hosts per slice', `${s} − 2 = <b>${s - 2}</b>`],
+      ['Slices start at', startsText(c)]
+    ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+
+    const ratio = (learn.oct / s).toFixed(2);
+    $('#result').innerHTML =
+      `<p class="lands"><b class="mono">${PREFIX}${learn.oct}</b> lands in slice ${r.idx}: <b class="mono">${r.net}–${r.bc}</b></p>` +
+      `<p class="how mono">${learn.oct} ÷ ${s} = ${ratio} → round down to ${r.idx} → ${r.idx} × ${s} = ${r.net}</p>` +
+      `<div class="addr-grid">` +
+      addrCell('Network', r.net, 'Slice start. No device gets this.') +
+      addrCell('First usable', r.first, 'Give this one to the router.', true) +
+      addrCell('Last usable', r.last, 'Last address a device can use.') +
+      addrCell('Broadcast', r.bc, 'Slice end. No device gets this.') +
+      `</div>`;
+
+    $('#lab-tip').innerHTML =
+      `<b>Router lab:</b> set the LAN IP to <span class="mono">${PREFIX}${r.first}</span> with mask <span class="mono">255.255.255.${m}</span>. ` +
+      `DHCP pool: <span class="mono">${PREFIX}${r.first + 1}</span> to <span class="mono">${PREFIX}${r.last}</span>.`;
+  }
+
+  $('#cidr-seg').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-c]');
+    if (!btn) return;
+    learn.cidr = +btn.dataset.c;
+    renderLearn(true);
+  });
+  $('#bits').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-i]');
+    if (!btn || btn.disabled) return;
+    const i = +btn.dataset.i, target = 25 + i;
+    learn.cidr = learn.cidr === target ? 24 + i : target;
+    renderLearn(true);
+    const again = $(`#bits button[data-i="${i}"]`);
+    if (again) again.focus();
+  });
+  $('#oct').addEventListener('input', (e) => {
+    const raw = e.target.value.replace(/[^0-9]/g, '');
+    if (raw !== e.target.value) e.target.value = raw;
+    if (raw === '') return;
+    learn.oct = Math.min(255, parseInt(raw, 10));
+    renderLearn(false);
+  });
+  $('#oct').addEventListener('blur', (e) => { e.target.value = learn.oct; });
+  $('#rand').addEventListener('click', () => {
+    learn.oct = Math.floor(Math.random() * 256);
+    $('#oct').value = learn.oct;
+    renderLearn(false);
+  });
+
+  function onSlice(i) {
+    if ($('#learn').hidden) return;
+    const s = size(learn.cidr);
+    learn.oct = Math.min(255, i * s + (s > 2 ? 1 : 0));
+    $('#oct').value = learn.oct;
+    renderLearn(false);
+    const el = $(`#pizza [data-slice="${i}"]`);
+    if (el) el.focus({ preventScroll: true });
+  }
+  $('#pizza').addEventListener('click', (e) => {
+    const el = e.target.closest('[data-slice]');
+    if (el) onSlice(+el.dataset.slice);
+  });
+  $('#pizza').addEventListener('keydown', (e) => {
+    const el = e.target.closest && e.target.closest('[data-slice]');
+    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onSlice(+el.dataset.slice); }
+  });
+
+  // ---------- Challenge ----------
+  const FIELDS = [
+    ['net', 'Network', 'slice start'],
+    ['first', 'First usable', 'start + 1'],
+    ['last', 'Last usable', 'broadcast − 1'],
+    ['bc', 'Broadcast', 'slice end']
+  ];
+  const ch = { view: 'start', name: '', round: 0, q: null, tries: 0, retries: 0, solved: false, code: '', at: '' };
+
+  $('#c-form').innerHTML = FIELDS.map(([k, label, sub]) =>
+    `<label><span class="lbl">${label}<small>${sub}</small></span>` +
+    `<span class="right"><span class="ipf" data-k="${k}"><span>${PREFIX}</span><input name="${k}" type="text" inputmode="decimal" maxlength="15" autocomplete="off" aria-label="${label}, last number"></span>` +
+    `<span class="fix" aria-hidden="true"></span></span></label>`
+  ).join('') + `<button class="btn primary" type="submit" id="c-check">Check</button>`;
+
+  function hostFor(c) {
+    const s = size(c);
+    let o;
+    do { o = rnd(1, 254); } while (o % s === 0 || o % s === s - 1);
+    return o;
+  }
+
+  function showCard(which) {
+    ch.view = which;
+    $('#c-start').hidden = which !== 'start';
+    $('#c-round').hidden = which !== 'round';
+    $('#c-done').hidden = which !== 'done';
+  }
+
+  function drawChallenge(animate) {
+    if (ch.view === 'round') {
+      const q = ch.q, n = sliceCount(q.c), r = info(q.oct, q.c);
+      drawPizza({
+        cidr: q.c, animate, pin: q.oct,
+        labels: ch.solved || ch.tries > 0,
+        marks: ch.solved ? { [r.idx]: 'good' } : {},
+        hub: [`/${q.c}`, n === 1 ? 'whole pie' : `${n} slices`],
+        aria: `Pizza cut into ${n} slice${n > 1 ? 's' : ''} with a pin at ${q.oct}`
+      });
+    } else if (ch.view === 'done') {
+      drawPizza({ cidr: 24, marks: { 0: 'good' }, hub: ['4 / 4', 'complete'], aria: 'Challenge complete' });
+    } else {
+      drawPizza({ cidr: 27, animate, hub: ['4', 'rounds'], aria: 'Pizza cut into 8 slices' });
+    }
+  }
+
+  function renderStart() {
+    showCard('start');
+    const saved = store.get();
+    $('#name-err').hidden = true;
+    if (saved) {
+      $('#prev').textContent = `Last finish in this browser: ${saved.name} · ${saved.code}${saved.at ? ' · ' + saved.at : ''}`;
+      $('#prev').hidden = false;
+      if (!$('#c-name').value) $('#c-name').value = saved.name;
+    } else {
+      $('#prev').hidden = true;
+    }
+  }
+
+  function renderSteps() {
+    $('#steps').innerHTML = ROUNDS.map((c, i) => {
+      const cls = i < ch.round || (i === ch.round && ch.solved) ? 'done' : i === ch.round ? 'now' : '';
+      return `<span class="${cls}">/${c}</span>`;
+    }).join('');
+  }
+
+  function newRound() {
+    const c = ROUNDS[ch.round];
+    ch.q = { c, oct: hostFor(c) };
+    ch.tries = 0;
+    ch.solved = false;
+    showCard('round');
+    renderSteps();
+    $('#c-label').textContent = `Round ${ch.round + 1} of 4 · /${c} · mask 255.255.255.${maskOct(c)}`;
+    $('#c-prompt').innerHTML = `Name the slice for <span class="mono">${PREFIX}${ch.q.oct}/${c}</span>`;
+    $$('#c-form .ipf').forEach((f) => {
+      f.classList.remove('good', 'bad');
+      const inp = f.querySelector('input');
+      inp.value = '';
+      inp.disabled = false;
+      f.closest('label').querySelector('.fix').textContent = '';
+      f.closest('label').querySelector('.fix').className = 'fix';
+    });
+    $('#c-check').disabled = false;
+    $('#c-check').hidden = false;
+    $('#c-feedback').innerHTML = '';
+    $('#c-hint').hidden = true;
+    $('#c-hint').innerHTML = '';
+    $('#c-next').hidden = true;
+    drawChallenge(true);
+    $('#c-form input').focus({ preventScroll: true });
+  }
+
+  function hints(q) {
+    const s = size(q.c);
+    const list = [`The crust now shows where each slice starts. Find the dark pin with your number on it.`];
+    if (ch.tries >= 2) list.push(`Network = where your slice starts. Broadcast = one less than where the next slice starts. First and last usable sit just inside those.`);
+    if (ch.tries >= 3) list.push(q.c === 24
+      ? `At /24 the whole pie is one slice: it starts at 0 and ends at 255.`
+      : `Slices are ${s} addresses wide. Find the biggest multiple of ${s} that is not more than ${q.oct}. That is your network.`);
+    return list.map((t) => `<p>${t}</p>`).join('');
+  }
+
+  $('#c-form').addEventListener('input', (e) => {
+    const f = e.target.closest('.ipf');
+    if (!f || !f.classList.contains('bad')) return;
+    f.classList.remove('bad');
+    const fix = f.closest('label').querySelector('.fix');
+    fix.textContent = '';
+    fix.className = 'fix';
+  });
+
+  $('#c-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (ch.solved || ch.view !== 'round') return;
+    const q = ch.q, r = info(q.oct, q.c);
+    const want = { net: r.net, first: r.first, last: r.last, bc: r.bc };
+    const boxes = $$('#c-form .ipf');
+    const empty = boxes.filter((f) => !f.querySelector('input').disabled && f.querySelector('input').value.trim() === '');
+    if (empty.length) {
+      $('#c-feedback').innerHTML = `<p class="verdict bad">Fill in all four boxes first.</p>`;
+      empty[0].querySelector('input').focus();
+      return;
+    }
+    let right = 0, firstWrong = null;
+    boxes.forEach((f) => {
+      const inp = f.querySelector('input'), k = f.dataset.k;
+      const fix = f.closest('label').querySelector('.fix');
+      if (inp.disabled) { right++; return; }
+      const raw = inp.value.trim().split('.').pop();
+      const ok = /^\d{1,3}$/.test(raw) && +raw === want[k];
+      if (ok) {
+        right++;
+        f.classList.remove('bad'); f.classList.add('good');
+        inp.value = String(want[k]);
+        inp.disabled = true;
+        fix.textContent = '✓'; fix.className = 'fix good';
+      } else {
+        f.classList.add('bad');
+        fix.textContent = '✗'; fix.className = 'fix bad';
+        if (!firstWrong) firstWrong = inp;
+      }
+    });
+
+    if (right === 4) {
+      ch.solved = true;
+      $('#c-check').hidden = true;
+      $('#c-hint').hidden = true;
+      $('#c-feedback').innerHTML =
+        `<p class="verdict good">Correct!</p>` +
+        `<p><span class="mono">${PREFIX}${q.oct}</span> lives in the <b class="mono">${r.net}–${r.bc}</b> slice: ${r.s - 2} usable addresses.</p>`;
+      $('#c-next').textContent = ch.round === ROUNDS.length - 1 ? 'Get my code' : `Next: /${ROUNDS[ch.round + 1]}`;
+      $('#c-next').hidden = false;
+      renderSteps();
+      drawChallenge(false);
+      $('#c-next').focus({ preventScroll: true });
+    } else {
+      ch.tries++;
+      ch.retries++;
+      const wrong = 4 - right;
+      $('#c-feedback').innerHTML =
+        `<p class="verdict bad">${right} of 4 right.</p>` +
+        `<p>Fix the red ${wrong === 1 ? 'box' : 'boxes'}, then check again.</p>`;
+      $('#c-hint').innerHTML = hints(q);
+      $('#c-hint').hidden = false;
+      drawChallenge(false);
+      if (firstWrong) { firstWrong.focus(); firstWrong.select(); }
+    }
+  });
+
+  $('#c-next').addEventListener('click', () => {
+    if (ch.round === ROUNDS.length - 1) return finish();
+    ch.round += 1;
+    newRound();
+  });
+
+  function finish() {
+    ch.code = makeCode(ch.name);
+    ch.at = new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+    showCard('done');
+    $('#d-name').textContent = `Nice work, ${ch.name}`;
+    $('#d-code').textContent = ch.code;
+    $('#d-meta').textContent = `Finished ${ch.at} · ${ch.retries} wrong ${ch.retries === 1 ? 'check' : 'checks'} along the way`;
+    $('#d-copy').textContent = 'Copy';
+    store.set({ name: ch.name, code: ch.code, at: ch.at });
+    drawChallenge(false);
+    $('#d-copy').focus({ preventScroll: true });
+  }
+
+  $('#start-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('#c-name').value.trim().replace(/\s+/g, ' ');
+    if (normName(name).length < 2) {
+      $('#name-err').hidden = false;
+      $('#c-name').focus();
+      return;
+    }
+    ch.name = name;
+    ch.round = 0;
+    ch.retries = 0;
+    newRound();
+  });
+
+  $('#d-copy').addEventListener('click', () => {
+    const btn = $('#d-copy');
+    const selectCode = () => {
+      try {
+        const range = document.createRange();
+        range.selectNodeContents($('#d-code'));
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = 'Selected: press Ctrl+C';
+      } catch (err) { /* ignore */ }
+    };
+    try {
+      navigator.clipboard.writeText(ch.code).then(() => { btn.textContent = 'Copied'; }, selectCode);
+    } catch (err) {
+      selectCode();
+    }
+  });
+
+  $('#d-again').addEventListener('click', () => {
+    renderStart();
+    drawChallenge(true);
+    $('#c-name').focus();
+  });
+
+  // ---------- Teacher checker ----------
+  $('#t-go').addEventListener('click', () => {
+    const lines = $('#t-in').value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
+      .filter((l) => !/(^|[,\t])\s*code\s*$/i.test(l)); // skip a header row such as "Name, Code"
+    if (!lines.length) { $('#t-out').innerHTML = `<p class="t-sum">Paste at least one line first.</p>`; return; }
+    let good = 0;
+    const rows = lines.map((line) => {
+      const parts = line.split(/\t|,/).map((p) => p.trim()).filter(Boolean);
+      const code = parts.length > 1 ? parts[parts.length - 1] : '';
+      const name = parts.length > 1 ? parts[parts.length - 2] : parts[0];
+      const expected = makeCode(name);
+      const ok = code !== '' && codeCore(code) === codeCore(expected);
+      if (ok) good++;
+      const result = ok
+        ? `<span class="ok">✓ Match</span>`
+        : `<span class="no">✗ ${code ? 'No match' : 'No code'}</span><br><span class="meta">Expected ${expected}</span>`;
+      return `<tr><td>${esc(name)}</td><td class="mono">${esc(code || '—')}</td><td>${result}</td></tr>`;
+    });
+    $('#t-out').innerHTML =
+      `<p class="t-sum">${good} of ${lines.length} match.</p>` +
+      `<div class="t-wrap"><table class="t-table"><thead><tr><th>Name</th><th>Code</th><th>Result</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  });
+
+  // ---------- Modes ----------
+  const NOTES = {
+    learn: "Address 0 sits at 12 o'clock and the numbers climb clockwise to 255. Tap any slice to explore it.",
+    challenge: "Address 0 sits at 12 o'clock. Count clockwise. The dark pin is your address.",
+    teacher: ''
+  };
+  function setMode(mode, animate) {
+    const isL = mode === 'learn', isC = mode === 'challenge', isT = mode === 'teacher';
+    $('#tab-learn').setAttribute('aria-selected', String(isL));
+    $('#tab-challenge').setAttribute('aria-selected', String(isC));
+    $('#learn').hidden = !isL;
+    $('#challenge').hidden = !isC;
+    $('#teacher').hidden = !isT;
+    $('#wrap').classList.toggle('playing', isC);
+    $('#wrap').classList.toggle('teacher', isT);
+    $('#stage-note').textContent = NOTES[mode];
+    if (isL) renderLearn(!!animate);
+    else if (isC) {
+      if (ch.view === 'start') renderStart();
+      drawChallenge(!!animate);
+    }
+  }
+  function setHash(h) {
+    try { history.replaceState(null, '', h || (location.pathname + location.search)); } catch (e) { /* ignore */ }
+  }
+  function route(animate) {
+    const h = location.hash;
+    if (h === '#teacher') setMode('teacher', animate);
+    else if (h === '#challenge' || h === '#play') setMode('challenge', animate);
+    else setMode('learn', animate);
+  }
+  $('#tab-learn').addEventListener('click', () => { setHash(''); setMode('learn', true); });
+  $('#tab-challenge').addEventListener('click', () => { setHash('#challenge'); setMode('challenge', true); });
+  $('.tabs').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const toC = $('#tab-learn').getAttribute('aria-selected') === 'true';
+    (toC ? $('#tab-challenge') : $('#tab-learn')).click();
+    (toC ? $('#tab-challenge') : $('#tab-learn')).focus();
+  });
+  window.addEventListener('hashchange', () => route(true));
+
+  route(true);
+})();
+</script>
+</body>
+</html>
